@@ -1,0 +1,132 @@
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+}
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 120px); // account for header + tab bar
+}
+
+.top-section {
+  flex: 0 0 auto;
+}
+
+.bottom-section {
+  flex: 0 0 auto;
+  padding-bottom: 0.5rem;
+}
+
+.greeting {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.stats-grid {
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.stat-card {
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+  margin-top: 2px;
+}
+
+.progress-section {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+.progress-ring {
+  position: relative;
+  width: 130px;
+  height: 130px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  circle:last-of-type {
+    transition: stroke-dashoffset 0.5s ease;
+  }
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+
+  .steps-number {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+
+  .steps-goal {
+    font-size: 0.75rem;
+    color: var(--ion-color-medium);
+  }
+}
+
+.date-btn {
+  --border-radius: 12px;
+  margin-bottom: 0.75rem;
+  height: 48px;
+  font-size: 1rem;
+}
+
+ion-modal ion-datetime {
+  margin: 0 auto;
+}
+
+.steps-input-item {
+  --background: var(--ion-color-light);
+  --border-radius: 12px;
+  --min-height: 56px;
+  margin-bottom: 0.75rem;
+}
+
+.steps-input {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.save-btn {
+  --border-radius: 12px;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.signout-btn {
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}

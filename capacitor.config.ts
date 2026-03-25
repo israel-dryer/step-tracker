@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'step-tracker',
+  appId: 'net.appforia.steptracker',
+  appName: 'Step Tracker',
   webDir: 'www'
 };
 

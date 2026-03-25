@@ -1,0 +1,91 @@
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+}
+
+ion-segment {
+  margin-bottom: 1rem;
+}
+
+.stats-grid {
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+
+.trend-stat-card {
+  border-radius: 12px;
+  margin: 0 0 0.5rem;
+  text-align: center;
+
+  ion-card-content {
+    padding: 0.75rem;
+  }
+}
+
+.trend-stat-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.trend-stat-label {
+  font-size: 0.75rem;
+  color: var(--ion-color-medium);
+  margin-top: 2px;
+}
+
+.chart-card {
+  border-radius: 16px;
+  margin: 0;
+}
+
+.chart-container {
+  height: 250px;
+  position: relative;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--ion-color-medium);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+
+  &.goal-met {
+    background: rgba(46, 204, 113, 0.8);
+  }
+
+  &.goal-not-met {
+    background: rgba(66, 140, 255, 0.8);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 40vh;
+  color: var(--ion-color-medium);
+
+  .empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+}

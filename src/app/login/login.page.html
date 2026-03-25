@@ -1,0 +1,23 @@
+<ion-content class="login-content">
+  <div class="login-container">
+    <div class="logo-section">
+      <img src="assets/icon/footprint-white.svg" class="logo-icon" alt="Step Tracker" />
+      <h1>Step Tracker</h1>
+      <p>Track your daily steps, simply.</p>
+    </div>
+
+    <div class="login-section">
+      <ion-button
+        expand="block"
+        (click)="signIn()"
+        [disabled]="loading"
+        class="google-btn"
+      >
+        <ion-icon name="logo-google" slot="start"></ion-icon>
+        {{ loading ? 'Signing in...' : 'Sign in with Google' }}
+      </ion-button>
+
+      <p class="error-text" *ngIf="error">{{ error }}</p>
+    </div>
+  </div>
+</ion-content>
