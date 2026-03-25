@@ -1,0 +1,7 @@
+{
+  "name": "step-tracker",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
