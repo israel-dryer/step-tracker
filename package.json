@@ -10,7 +10,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-steps \"node --test firestore-tests/rules.test.mjs\""
   },
   "private": true,
   "dependencies": {
@@ -45,6 +46,7 @@
     "@angular/compiler-cli": "^22.3.4",
     "@angular/language-service": "^22.3.4",
     "@capacitor/cli": "8.2.0",
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@ionic/angular-toolkit": "^13.0.0",
     "@types/jasmine": "~5.1.0",
     "angular-eslint": "^22.9.0",

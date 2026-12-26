@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Entries are stored as steps/{userId}_{date}
+    match /steps/{docId} {
+      function signedIn() {
+        return request.auth != null;
+      }
+
+      function hasOwnId() {
+        return docId.matches(request.auth.uid + '_.*');
+      }
+
+      function isValidEntry() {
+        return request.resource.data.userId == request.auth.uid
+          && docId == request.auth.uid + '_' + request.resource.data.date;
+      }
+
+      // Checks the ID, not the data, so the app can look up a date with no entry yet
+      allow get, delete: if signedIn() && hasOwnId();
+      allow list: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create, update: if signedIn() && isValidEntry();
+    }
+  }
+}

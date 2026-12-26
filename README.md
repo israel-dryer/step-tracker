@@ -33,7 +33,11 @@ You need Node.js 22.22.3+, 24.15+ or 26+, and your own Firebase project.
 
 3. Replace the `firebase` settings in `src/environments/environment.ts` and `src/environments/environment.prod.ts` with your own.
 
-4. Set Firestore security rules so that signed-in users can only read and write their own entries. Entries are stored in the `steps` collection, and each one has a `userId` field with its owner's ID.
+4. Set your own project ID in `.firebaserc`, then publish the security rules in `firestore.rules`, which limit users to their own entries. This needs the [Firebase CLI](https://firebase.google.com/docs/cli):
+
+   ```
+   firebase deploy --only firestore:rules
+   ```
 
 5. Start the app and open http://localhost:4200:
 
@@ -48,10 +52,12 @@ You need Node.js 22.22.3+, 24.15+ or 26+, and your own Firebase project.
 | `npm start` | Run the development server |
 | `npm run build` | Build for production into `www` |
 | `npm run lint` | Run ESLint |
+| `npm test` | Run the unit tests |
+| `npm run test:rules` | Test the Firestore security rules (needs the Firebase CLI and Java 21+) |
 
 ## Deploying
 
-Set your own project ID in `.firebaserc`, then build and deploy with the [Firebase CLI](https://firebase.google.com/docs/cli):
+Build and deploy with the Firebase CLI:
 
 ```
 npm run build
