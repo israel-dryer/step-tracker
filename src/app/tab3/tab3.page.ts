@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { StepsService } from '../services/steps.service';
 import { StepEntry } from '../models/step-entry.model';
 import { ChartConfiguration, ChartData } from 'chart.js';
@@ -9,6 +9,7 @@ type TimePeriod = '7d' | 'month' | '3m' | '6m';
   selector: 'app-tab3',
   templateUrl: 'tab3.page.html',
   styleUrls: ['tab3.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class Tab3Page {
