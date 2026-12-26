@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AlertController, ToastController } from '@ionic/angular';
 import { StepsService } from '../services/steps.service';
 import { StepEntry } from '../models/step-entry.model';
@@ -7,6 +7,7 @@ import { StepEntry } from '../models/step-entry.model';
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class Tab2Page {
