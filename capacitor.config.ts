@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'net.appforia.steptracker',
-  appName: 'Step Tracker',
+  appName: 'Steps',
   webDir: 'www'
 };
 
