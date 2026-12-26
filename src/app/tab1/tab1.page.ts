@@ -85,6 +85,14 @@ export class Tab1Page {
     }
   }
 
+  async submitSteps(event: Event) {
+    if (this.saving || this.stepsInput === null || this.stepsInput < 0) return;
+
+    // Blur to close the mobile keyboard
+    (event.target as HTMLElement).blur();
+    await this.saveSteps();
+  }
+
   async saveSteps() {
     if (this.stepsInput === null || this.stepsInput < 0) return;
 
