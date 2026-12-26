@@ -4,6 +4,7 @@ import { StepsService } from '../services/steps.service';
 import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
 import { StepEntry } from '../models/step-entry.model';
+import packageJson from '../../../package.json';
 
 @Component({
   selector: 'app-tab1',
@@ -120,6 +121,16 @@ export class Tab1Page {
     } finally {
       this.saving = false;
     }
+  }
+
+  async showAbout() {
+    const alert = await this.alertController.create({
+      header: 'Step Tracker',
+      subHeader: `Version ${packageJson.version}`,
+      message: packageJson.description,
+      buttons: ['Close']
+    });
+    await alert.present();
   }
 
   async signOut() {
