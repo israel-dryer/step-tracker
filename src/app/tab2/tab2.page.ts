@@ -98,6 +98,7 @@ export class Tab2Page {
   async deleteEntry(entry: StepEntry) {
     try {
       await this.stepsService.deleteEntry(entry.date);
+      this.cancelEdit();
       const toast = await this.toastController.create({
         message: 'Entry deleted',
         duration: 1500,
