@@ -73,6 +73,16 @@
               <ion-icon name="save-outline" slot="start"></ion-icon>
               Save Changes
             </ion-button>
+            <ion-button
+              expand="block"
+              fill="clear"
+              color="danger"
+              (click)="confirmDelete(editingEntry)"
+              class="edit-delete-btn"
+              >
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Delete Entry
+            </ion-button>
           </div>
         </ion-content>
       }
