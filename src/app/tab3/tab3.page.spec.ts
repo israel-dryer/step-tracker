@@ -1,26 +1,31 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { ComponentFixture } from '@angular/core/testing';
+import { Chart } from 'chart.js';
 
-import { ExploreContainerComponentModule } from '../explore-container/explore-container.module';
-
+import { createEntry, createStepsService, removeOverlays, renderTabPage, waitFor } from '../../testing/tab-page';
+import { Tab3PageModule } from './tab3.module';
 import { Tab3Page } from './tab3.page';
 
 describe('Tab3Page', () => {
-  let component: Tab3Page;
-  let fixture: ComponentFixture<Tab3Page>;
+  afterEach(removeOverlays);
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [Tab3Page],
-      imports: [IonicModule.forRoot(), ExploreContainerComponentModule]
-    }).compileComponents();
+  function render(entries: ReturnType<typeof createEntry>[]): Promise<ComponentFixture<Tab3Page>> {
+    return renderTabPage(Tab3Page, Tab3PageModule, createStepsService(entries));
+  }
 
-    fixture = TestBed.createComponent(Tab3Page);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  it('shows totals and charts entries from oldest to newest', async () => {
+    const fixture = await render([createEntry('2026-01-14', 12000), createEntry('2026-01-13', 4000)]);
+    const chart = await waitFor(() => {
+      const canvas = fixture.nativeElement.querySelector('canvas');
+      return canvas && Chart.getChart(canvas);
+    }, 'chart');
+
+    expect(fixture.nativeElement.textContent).toContain('16,000');
+    expect(chart.data.datasets[0].data).toEqual([4000, 12000]);
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('shows a message when there are no entries', async () => {
+    const fixture = await render([]);
+    await waitFor(() => fixture.nativeElement.textContent.includes('No data for this period'), 'empty message');
+    expect(fixture.nativeElement.querySelector('canvas')).toBeNull();
   });
 });
