@@ -5,31 +5,38 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <div *ngIf="loading" class="loading-container">
-    <ion-spinner name="crescent"></ion-spinner>
-  </div>
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  }
 
-  <div *ngIf="!loading && entries.length === 0" class="empty-state">
-    <ion-icon name="footsteps-outline" class="empty-icon"></ion-icon>
-    <p>No entries yet. Start tracking your steps!</p>
-  </div>
+  @if (!loading && entries.length === 0) {
+    <div class="empty-state">
+      <ion-icon name="footsteps-outline" class="empty-icon"></ion-icon>
+      <p>No entries yet. Start tracking your steps!</p>
+    </div>
+  }
 
-  <ion-list *ngIf="!loading && entries.length > 0">
-    <ion-item-sliding *ngFor="let entry of entries">
-      <ion-item (click)="startEdit(entry)" button>
-        <ion-label>
-          <p class="history-date">{{ formatDisplayDate(entry.date) }}</p>
-        </ion-label>
-        <span slot="end" class="step-count">{{ entry.steps | number }}</span>
-      </ion-item>
-
-      <ion-item-options side="end">
-        <ion-item-option color="danger" (click)="confirmDelete(entry)">
-          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
-        </ion-item-option>
-      </ion-item-options>
-    </ion-item-sliding>
-  </ion-list>
+  @if (!loading && entries.length > 0) {
+    <ion-list>
+      @for (entry of entries; track entry) {
+        <ion-item-sliding>
+          <ion-item (click)="startEdit(entry)" button>
+            <ion-label>
+              <p class="history-date">{{ formatDisplayDate(entry.date) }}</p>
+            </ion-label>
+            <span slot="end" class="step-count">{{ entry.steps | number }}</span>
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="confirmDelete(entry)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      }
+    </ion-list>
+  }
 
   <!-- Edit Modal -->
   <ion-modal [isOpen]="editingEntry !== null" (didDismiss)="cancelEdit()">
@@ -42,33 +49,33 @@
           </ion-buttons>
         </ion-toolbar>
       </ion-header>
-      <ion-content class="ion-padding" *ngIf="editingEntry">
-        <div class="edit-container">
-          <h2>{{ formatDisplayDate(editingEntry.date) }}</h2>
-          <p class="edit-date">{{ editingEntry.date }}</p>
-
-          <ion-item lines="none" class="edit-input-item">
-            <ion-input
-              type="number"
-              [(ngModel)]="editSteps"
-              placeholder="Enter steps"
-              inputmode="numeric"
-              min="0"
-              class="edit-input"
-            ></ion-input>
-          </ion-item>
-
-          <ion-button
-            expand="block"
-            (click)="saveEdit()"
-            [disabled]="editSteps === null || editSteps < 0"
-            class="edit-save-btn"
-          >
-            <ion-icon name="save-outline" slot="start"></ion-icon>
-            Save Changes
-          </ion-button>
-        </div>
-      </ion-content>
+      @if (editingEntry) {
+        <ion-content class="ion-padding">
+          <div class="edit-container">
+            <h2>{{ formatDisplayDate(editingEntry.date) }}</h2>
+            <p class="edit-date">{{ editingEntry.date }}</p>
+            <ion-item lines="none" class="edit-input-item">
+              <ion-input
+                type="number"
+                [(ngModel)]="editSteps"
+                placeholder="Enter steps"
+                inputmode="numeric"
+                min="0"
+                class="edit-input"
+              ></ion-input>
+            </ion-item>
+            <ion-button
+              expand="block"
+              (click)="saveEdit()"
+              [disabled]="editSteps === null || editSteps < 0"
+              class="edit-save-btn"
+              >
+              <ion-icon name="save-outline" slot="start"></ion-icon>
+              Save Changes
+            </ion-button>
+          </div>
+        </ion-content>
+      }
     </ng-template>
   </ion-modal>
 </ion-content>

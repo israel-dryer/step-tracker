@@ -10,107 +10,107 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <div *ngIf="loading" class="loading-container">
-    <ion-spinner name="crescent"></ion-spinner>
-  </div>
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  }
 
-  <div *ngIf="!loading" class="dashboard-layout">
-    <!-- Top section: greeting + stats (read-only, upper screen) -->
-    <div class="top-section">
-      <h2 class="greeting">Hi, {{ userName }}!</h2>
-
-      <!-- Stats Cards -->
-      <ion-grid class="stats-grid">
-        <ion-row>
-          <ion-col size="4">
-            <div class="stat-card">
-              <ion-icon name="flame-outline" color="danger" class="stat-icon"></ion-icon>
-              <div class="stat-value">{{ streak }}</div>
-              <div class="stat-label">Day Streak</div>
+  @if (!loading) {
+    <div class="dashboard-layout">
+      <!-- Top section: greeting + stats (read-only, upper screen) -->
+      <div class="top-section">
+        <h2 class="greeting">Hi, {{ userName }}!</h2>
+        <!-- Stats Cards -->
+        <ion-grid class="stats-grid">
+          <ion-row>
+            <ion-col size="4">
+              <div class="stat-card">
+                <ion-icon name="flame-outline" color="danger" class="stat-icon"></ion-icon>
+                <div class="stat-value">{{ streak }}</div>
+                <div class="stat-label">Day Streak</div>
+              </div>
+            </ion-col>
+            <ion-col size="4">
+              <div class="stat-card">
+                <ion-icon name="trending-up-outline" color="success" class="stat-icon"></ion-icon>
+                <div class="stat-value">{{ weekAvg | number }}</div>
+                <div class="stat-label">Daily Avg</div>
+              </div>
+            </ion-col>
+            <ion-col size="4">
+              <div class="stat-card">
+                <ion-icon name="footsteps-outline" color="primary" class="stat-icon"></ion-icon>
+                <div class="stat-value">{{ weekTotal | number }}</div>
+                <div class="stat-label">This Week</div>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+        <!-- Progress ring (when entry exists) -->
+        @if (selectedEntry) {
+          <div class="progress-section">
+            <div class="progress-ring">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="var(--ion-color-light)" stroke-width="10"/>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="var(--ion-color-primary)" stroke-width="10"
+                  [attr.stroke-dasharray]="326.73"
+                  [attr.stroke-dashoffset]="326.73 - (326.73 * selectedProgress / 100)"
+                  stroke-linecap="round"
+                  transform="rotate(-90 60 60)"/>
+                </svg>
+                <div class="progress-text">
+                  <span class="steps-number">{{ selectedEntry.steps | number }}</span>
+                  <span class="steps-goal">/ {{ goalSteps | number }}</span>
+                </div>
+              </div>
             </div>
-          </ion-col>
-          <ion-col size="4">
-            <div class="stat-card">
-              <ion-icon name="trending-up-outline" color="success" class="stat-icon"></ion-icon>
-              <div class="stat-value">{{ weekAvg | number }}</div>
-              <div class="stat-label">Daily Avg</div>
-            </div>
-          </ion-col>
-          <ion-col size="4">
-            <div class="stat-card">
-              <ion-icon name="footsteps-outline" color="primary" class="stat-icon"></ion-icon>
-              <div class="stat-value">{{ weekTotal | number }}</div>
-              <div class="stat-label">This Week</div>
-            </div>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-
-      <!-- Progress ring (when entry exists) -->
-      <div class="progress-section" *ngIf="selectedEntry">
-        <div class="progress-ring">
-          <svg viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--ion-color-light)" stroke-width="10"/>
-            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--ion-color-primary)" stroke-width="10"
-              [attr.stroke-dasharray]="326.73"
-              [attr.stroke-dashoffset]="326.73 - (326.73 * selectedProgress / 100)"
-              stroke-linecap="round"
-              transform="rotate(-90 60 60)"/>
-          </svg>
-          <div class="progress-text">
-            <span class="steps-number">{{ selectedEntry.steps | number }}</span>
-            <span class="steps-goal">/ {{ goalSteps | number }}</span>
-          </div>
+          }
+        </div>
+        <!-- Bottom section: input area (thumb zone) -->
+        <div class="bottom-section">
+          <!-- Date picker - full width tap target -->
+          <ion-button expand="block" fill="outline" class="date-btn" id="open-date-picker">
+            <ion-icon name="calendar-outline" slot="start"></ion-icon>
+            {{ isToday ? 'Today' : selectedDate }}
+          </ion-button>
+          <ion-modal trigger="open-date-picker" [keepContentsMounted]="true" [initialBreakpoint]="0.5" [breakpoints]="[0, 0.5]">
+            <ng-template>
+              <ion-content class="ion-padding">
+                <ion-datetime
+                  id="datePicker"
+                  presentation="date"
+                  [max]="maxDate"
+                  [value]="selectedDate"
+                  (ionChange)="onDateChange($event)"
+                  [showDefaultButtons]="true"
+                ></ion-datetime>
+              </ion-content>
+            </ng-template>
+          </ion-modal>
+          <!-- Step input -->
+          <ion-item lines="none" class="steps-input-item">
+            <ion-input
+              type="number"
+              [(ngModel)]="stepsInput"
+              placeholder="Enter steps"
+              inputmode="numeric"
+              min="0"
+              class="steps-input"
+            ></ion-input>
+          </ion-item>
+          <!-- Save button -->
+          <ion-button
+            expand="block"
+            size="large"
+            (click)="saveSteps()"
+            [disabled]="saving || stepsInput === null || stepsInput < 0"
+            class="save-btn"
+            >
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            {{ selectedEntry ? 'Update' : 'Save' }} Steps
+          </ion-button>
         </div>
       </div>
-    </div>
-
-    <!-- Bottom section: input area (thumb zone) -->
-    <div class="bottom-section">
-      <!-- Date picker - full width tap target -->
-      <ion-button expand="block" fill="outline" class="date-btn" id="open-date-picker">
-        <ion-icon name="calendar-outline" slot="start"></ion-icon>
-        {{ isToday ? 'Today' : selectedDate }}
-      </ion-button>
-      <ion-modal trigger="open-date-picker" [keepContentsMounted]="true" [initialBreakpoint]="0.5" [breakpoints]="[0, 0.5]">
-        <ng-template>
-          <ion-content class="ion-padding">
-            <ion-datetime
-              id="datePicker"
-              presentation="date"
-              [max]="maxDate"
-              [value]="selectedDate"
-              (ionChange)="onDateChange($event)"
-              [showDefaultButtons]="true"
-            ></ion-datetime>
-          </ion-content>
-        </ng-template>
-      </ion-modal>
-
-      <!-- Step input -->
-      <ion-item lines="none" class="steps-input-item">
-        <ion-input
-          type="number"
-          [(ngModel)]="stepsInput"
-          placeholder="Enter steps"
-          inputmode="numeric"
-          min="0"
-          class="steps-input"
-        ></ion-input>
-      </ion-item>
-
-      <!-- Save button -->
-      <ion-button
-        expand="block"
-        size="large"
-        (click)="saveSteps()"
-        [disabled]="saving || stepsInput === null || stepsInput < 0"
-        class="save-btn"
-      >
-        <ion-icon name="save-outline" slot="start"></ion-icon>
-        {{ selectedEntry ? 'Update' : 'Save' }} Steps
-      </ion-button>
-
-    </div>
-  </div>
-</ion-content>
+    }
+  </ion-content>

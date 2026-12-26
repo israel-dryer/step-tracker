@@ -12,12 +12,14 @@
         (click)="signIn()"
         [disabled]="loading"
         class="google-btn"
-      >
+        >
         <ion-icon name="logo-google" slot="start"></ion-icon>
         {{ loading ? 'Signing in...' : 'Sign in with Google' }}
       </ion-button>
 
-      <p class="error-text" *ngIf="error">{{ error }}</p>
+      @if (error) {
+        <p class="error-text">{{ error }}</p>
+      }
     </div>
   </div>
 </ion-content>
