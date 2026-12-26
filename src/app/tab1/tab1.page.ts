@@ -125,7 +125,7 @@ export class Tab1Page {
 
   async showAbout() {
     const alert = await this.alertController.create({
-      header: 'Step Tracker',
+      header: 'Steps',
       subHeader: `Version ${packageJson.version}`,
       message: packageJson.description,
       buttons: ['Close']

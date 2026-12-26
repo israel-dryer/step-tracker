@@ -1,9 +1,9 @@
 {
   "name": "step-tracker",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "author": "Israel Dryer",
-  "homepage": "https://steptracker.appforia.net/",
+  "homepage": "https://steps.izzybit.com/",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

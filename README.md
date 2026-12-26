@@ -1,8 +1,8 @@
-# Step Tracker
+# Steps
 
 Track your daily steps, simply.
 
-Step Tracker is a web app for logging your daily step count by hand and seeing how you are doing over time. Try it at [steptracker.appforia.net](https://steptracker.appforia.net/).
+Steps is a web app for logging your daily step count by hand and seeing how you are doing over time. Try it at [steps.izzybit.com](https://steps.izzybit.com/).
 
 ## Features
 
