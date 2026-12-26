@@ -96,6 +96,8 @@
               placeholder="Enter steps"
               inputmode="numeric"
               min="0"
+              enterkeyhint="done"
+              (keydown.enter)="submitSteps($event)"
               class="steps-input"
             ></ion-input>
           </ion-item>

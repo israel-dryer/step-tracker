@@ -15,6 +15,7 @@ export class Tab2Page {
   loading = true;
   editingEntry: StepEntry | null = null;
   editSteps: number | null = null;
+  saving = false;
 
   constructor(
     private stepsService: StepsService,
@@ -54,9 +55,18 @@ export class Tab2Page {
     this.editSteps = null;
   }
 
+  async submitEdit(event: Event) {
+    if (this.saving || this.editSteps === null || this.editSteps < 0) return;
+
+    // Blur to close the mobile keyboard
+    (event.target as HTMLElement).blur();
+    await this.saveEdit();
+  }
+
   async saveEdit() {
     if (!this.editingEntry || this.editSteps === null || this.editSteps < 0) return;
 
+    this.saving = true;
     try {
       await this.stepsService.saveEntry(this.editingEntry.date, this.editSteps);
       const toast = await this.toastController.create({
@@ -76,6 +86,8 @@ export class Tab2Page {
         color: 'danger'
       });
       await toast.present();
+    } finally {
+      this.saving = false;
     }
   }
 

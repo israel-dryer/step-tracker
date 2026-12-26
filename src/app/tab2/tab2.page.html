@@ -61,13 +61,15 @@
                 placeholder="Enter steps"
                 inputmode="numeric"
                 min="0"
+                enterkeyhint="done"
+                (keydown.enter)="submitEdit($event)"
                 class="edit-input"
               ></ion-input>
             </ion-item>
             <ion-button
               expand="block"
               (click)="saveEdit()"
-              [disabled]="editSteps === null || editSteps < 0"
+              [disabled]="saving || editSteps === null || editSteps < 0"
               class="edit-save-btn"
               >
               <ion-icon name="save-outline" slot="start"></ion-icon>
